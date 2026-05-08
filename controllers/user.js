@@ -20,7 +20,6 @@ async function loginUser(req, res) {
 		return res.status(200).json({
 			token,
 			user: {
-				id: user._id,
 				role: user.role,
 				email: user.email,
 			},
@@ -52,7 +51,6 @@ async function createUser(req, res) {
 		return res.status(201).json({
 			token,
 			user: {
-				id: user._id,
 				role: user.role,
 				email: user.email,
 			},
