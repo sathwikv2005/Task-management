@@ -1,11 +1,16 @@
 const jwt = require('jsonwebtoken')
 
-export function generateToken(payload) {
+function generateToken(payload) {
 	return jwt.sign(payload, process.env.JWT_SECRET, {
 		expiresIn: '1d',
 	})
 }
 
-export function verifyJWT(token) {
+function verifyJWT(token) {
 	return jwt.verify(token, process.env.JWT_SECRET)
+}
+
+module.exports = {
+	generateToken,
+	verifyJWT,
 }

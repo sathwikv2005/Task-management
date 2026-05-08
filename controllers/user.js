@@ -1,0 +1,69 @@
+const { generateToken } = require('../utils/jwt')
+const { comparePassword, hashPassword } = require('../utils/password')
+
+const User = require('../schema/userSchema')
+
+async function loginUser(req, res) {
+	try {
+		const { email, password } = req.body
+
+		const user = await User.findOne({ email }).select('+password')
+
+		if (!user) return res.status(401).json({ message: 'Invalid credentials' })
+
+		const validPassword = await comparePassword(password, user.password)
+
+		if (!validPassword) return res.status(401).json({ message: 'Invalid credentials' })
+
+		const token = generateToken({ role: user.role, id: user._id })
+
+		return res.status(200).json({
+			token,
+			user: {
+				id: user._id,
+				role: user.role,
+				email: user.email,
+			},
+		})
+	} catch (err) {
+		console.error('[loginUser]', err)
+		return res.status(500).json({ message: 'Internal server error.' })
+	}
+}
+
+async function createUser(req, res) {
+	try {
+		const { email, password } = req.body
+
+		const checkuser = await User.findOne({ email })
+		if (checkuser) return res.status(409).json({ message: 'Email already in use' })
+
+		const hash = await hashPassword(password)
+
+		const user = new User({
+			email,
+			password: hash,
+		})
+
+		await user.save()
+
+		const token = generateToken({ role: user.role, id: user._id })
+
+		return res.status(201).json({
+			token,
+			user: {
+				id: user._id,
+				role: user.role,
+				email: user.email,
+			},
+		})
+	} catch (err) {
+		console.error('[createUser]', err)
+		return res.status(500).json({ message: 'Internal server error.' })
+	}
+}
+
+module.exports = {
+	loginUser,
+	createUser,
+}
