@@ -6,6 +6,7 @@ const userRouter = require('./routes/user')
 const { default: hasRoles } = require('./middleware/hasRoles')
 const adminRouter = require('./routes/admin')
 const { createAdmin } = require('./controllers/admin')
+const apiRouter = require('./routes/api')
 const app = express()
 const port = process.env.PORT || 9000
 
@@ -18,10 +19,12 @@ if (process.env.NODE_ENV !== 'production') {
 
 app.use('/user', userRouter)
 
-app.use(authMiddleWare)
 //Authenticated routes
-
+app.use(authMiddleWare)
+//admin routes
 app.use('/admin', hasRoles('admin'), adminRouter)
+
+app.use('/api', apiRouter)
 
 const startServer = async () => {
 	try {
