@@ -21,9 +21,11 @@ app.use('/user', userRouter)
 
 //Authenticated routes
 app.use(authMiddleWare)
+
 //admin routes
 app.use('/admin', hasRoles('admin'), adminRouter)
 
+//api routes
 app.use('/api', apiRouter)
 
 const startServer = async () => {
