@@ -16,8 +16,6 @@
 		"express": "^5.2.1",
 		"express-validator": "^7.3.2",
 		"jsonwebtoken": "^9.0.3",
-		"mongoose": "^9.6.1",
-		"react-router-dom": "^7.15.0",
-		"reat": "^0.0.1-security"
+		"mongoose": "^9.6.1"
 	}
 }
