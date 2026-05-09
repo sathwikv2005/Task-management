@@ -17,8 +17,9 @@ async function loginUser(req, res) {
 
 		const token = generateToken({ role: user.role, id: user._id })
 
+		setAuthCookie(res, token)
+
 		return res.status(200).json({
-			token,
 			user: {
 				role: user.role,
 				email: user.email,
@@ -48,8 +49,9 @@ async function createUser(req, res) {
 
 		const token = generateToken({ role: user.role, id: user._id })
 
+		setAuthCookie(res, token)
+
 		return res.status(201).json({
-			token,
 			user: {
 				role: user.role,
 				email: user.email,
@@ -59,6 +61,15 @@ async function createUser(req, res) {
 		console.error('[createUser]', err)
 		return res.status(500).json({ message: 'Internal server error.' })
 	}
+}
+
+function setAuthCookie(res, token) {
+	res.cookie('token', token, {
+		httpOnly: true,
+		secure: process.env.NODE_ENV === 'production',
+		sameSite: 'lax',
+		maxAge: 1000 * 60 * 60 * 24,
+	})
 }
 
 module.exports = {

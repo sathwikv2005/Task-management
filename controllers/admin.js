@@ -1,5 +1,3 @@
-const { generateToken } = require('../utils/jwt')
-
 const { hashPassword } = require('../utils/password')
 const User = require('../schema/userSchema')
 

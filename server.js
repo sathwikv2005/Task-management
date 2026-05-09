@@ -7,10 +7,12 @@ const { default: hasRoles } = require('./middleware/hasRoles')
 const adminRouter = require('./routes/admin')
 const { createAdmin } = require('./controllers/admin')
 const apiRouter = require('./routes/api')
+const cookieParser = require('cookie-parser')
 const app = express()
 const port = process.env.PORT || 9000
 
 app.use(express.json())
+app.use(cookieParser())
 
 // add an admin for testing purposes only.
 if (process.env.NODE_ENV !== 'production') {
