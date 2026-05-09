@@ -31,14 +31,8 @@ export default function LoginPage({ isAdmin = false }) {
 			})
 
 			const data = await response.json()
-
 			if (!response.ok) {
 				setError(data.message || 'Login failed')
-				return
-			}
-
-			if (isAdmin && data.user.role !== 'admin') {
-				setError('You are not an admin')
 				return
 			}
 
