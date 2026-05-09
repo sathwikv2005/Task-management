@@ -10,7 +10,6 @@ APIv1Router.get('/user', getUser)
 APIv1Router.post('/tasks', createTask)
 APIv1Router.put('/tasks/:id', updateTask)
 APIv1Router.delete('/tasks/:id', deleteTask)
-adminRouter.delete('/tasks/:id', deleteTask)
 
 APIv1Router.use('/admin', hasRoles('admin'), adminRouter)
 
