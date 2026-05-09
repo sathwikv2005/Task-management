@@ -4,6 +4,8 @@
 	"main": "server.js",
 	"scripts": {
 		"start": "node server.js",
+		"build": "cd frontend && npm run build",
+		"swagger": "node ./docs/swagger-auto-gen.js",
 		"test": "echo \"Error: no test specified\" && exit 1"
 	},
 	"author": "",
@@ -16,6 +18,9 @@
 		"express": "^5.2.1",
 		"express-validator": "^7.3.2",
 		"jsonwebtoken": "^9.0.3",
-		"mongoose": "^9.6.1"
+		"mongoose": "^9.6.1",
+		"swagger-autogen": "^2.23.7",
+		"swagger-jsdoc": "^6.2.8",
+		"swagger-ui-express": "^5.0.1"
 	}
 }
