@@ -1,4 +1,5 @@
 require('dotenv').config()
+const path = require('path')
 const express = require('express')
 const mongo = require('./config/mongo')
 const { authMiddleWare } = require('./middleware/auth')
@@ -22,13 +23,20 @@ if (process.env.NODE_ENV !== 'production') {
 app.use('/user', userRouter)
 
 //Authenticated routes
-app.use(authMiddleWare)
-
 //admin routes
-app.use('/admin', hasRoles('admin'), adminRouter)
+app.use('/admin', authMiddleWare, hasRoles('admin'), adminRouter)
 
 //api routes
-app.use('/api', apiRouter)
+app.use('/api', authMiddleWare, apiRouter)
+
+//serve react app
+const frontendPath = path.join(__dirname, '/frontend/dist')
+
+app.use(express.static(frontendPath))
+
+app.get('/{*any}', (req, res) => {
+	res.sendFile(path.join(frontendPath, 'index.html'))
+})
 
 const startServer = async () => {
 	try {
