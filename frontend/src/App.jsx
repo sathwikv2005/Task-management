@@ -6,6 +6,7 @@ import LoginPage from './pages/LoginPage'
 import SignUpPage from './pages/SignUpPage'
 import DashboardPage from './pages/DashboardPage'
 import AdminPage from './pages/AdminPage'
+import LogoutPage from './pages/LogoutPage'
 
 import AdminRoute from './routes/AdminRoute'
 import ProtectedRoute from './routes/ProtectedRoute'
@@ -18,6 +19,7 @@ function App() {
 
 				<Route path="/login" element={<LoginPage />} />
 				<Route path="/login/admin" element={<LoginPage isAdmin />} />
+				<Route path="/logout" element={<LogoutPage />} />
 				<Route path="/signup" element={<SignUpPage />} />
 
 				<Route
