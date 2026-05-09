@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import styles from './SignUpPage.module.css'
+import { useAuth } from '../context/AuthContext'
 
 export default function SignUpPage() {
 	const navigate = useNavigate()
+	const { checkAuth } = useAuth()
 
 	const [email, setEmail] = useState('')
 	const [password, setPassword] = useState('')
@@ -39,10 +41,15 @@ export default function SignUpPage() {
 			const data = await response.json()
 
 			if (!response.ok) {
-				setError(data.message || 'Failed to create account')
+				if (data.errors?.length > 0) {
+					setError(data.errors.map((err) => err.msg).join('\n'))
+				} else {
+					setError(data.message || 'Failed to create account')
+				}
 				return
 			}
 
+			await checkAuth()
 			navigate('/dashboard')
 		} catch (err) {
 			console.error(err)

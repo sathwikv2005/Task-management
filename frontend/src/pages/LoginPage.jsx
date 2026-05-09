@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import styles from './LoginPage.module.css'
+import { useAuth } from '../context/AuthContext'
 
 export default function LoginPage({ isAdmin = false }) {
 	const navigate = useNavigate()
+	const { checkAuth } = useAuth()
 
 	const [email, setEmail] = useState('')
 	const [password, setPassword] = useState('')
@@ -32,9 +34,15 @@ export default function LoginPage({ isAdmin = false }) {
 
 			const data = await response.json()
 			if (!response.ok) {
-				setError(data.message || 'Login failed')
+				if (data.errors?.length > 0) {
+					setError(data.errors.map((err) => err.msg).join('\n'))
+				} else {
+					setError(data.message || 'Failed to create account')
+				}
 				return
 			}
+
+			await checkAuth()
 
 			if (isAdmin && data.user.role === 'admin') {
 				navigate('/dashboard/admin')

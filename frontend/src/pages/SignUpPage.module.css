@@ -78,6 +78,7 @@
 .error {
 	color: #dc2626;
 	font-size: 0.9rem;
+	white-space: pre-line;
 	text-align: center;
 }
 
