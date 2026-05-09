@@ -63,6 +63,19 @@ async function createUser(req, res) {
 	}
 }
 
+function logoutUser(req, res) {
+	try {
+		res.clearCookie('token')
+
+		return res.status(200).json({
+			message: 'Logged out successfully',
+		})
+	} catch (err) {
+		console.error('[logout]', err)
+		return res.status(500).json({ message: 'Internal server error.' })
+	}
+}
+
 function setAuthCookie(res, token) {
 	res.cookie('token', token, {
 		httpOnly: true,
@@ -75,4 +88,5 @@ function setAuthCookie(res, token) {
 module.exports = {
 	loginUser,
 	createUser,
+	logoutUser,
 }
