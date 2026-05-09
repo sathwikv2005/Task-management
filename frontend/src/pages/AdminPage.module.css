@@ -146,3 +146,41 @@
 	color: #999;
 	font-size: 1.2rem;
 }
+.adminForm {
+	display: flex;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.adminForm input {
+	flex: 1;
+	min-width: 220px;
+	padding: 0.9rem 1rem;
+	border: 1px solid #ddd;
+	border-radius: 10px;
+	font-size: 1rem;
+	outline: none;
+}
+
+.adminForm input:focus {
+	border-color: #111;
+}
+
+.adminForm button {
+	background: #111;
+	color: white;
+	border: none;
+	padding: 0.9rem 1.3rem;
+	border-radius: 10px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.adminForm button:hover {
+	opacity: 0.9;
+}
+
+.adminForm button:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}

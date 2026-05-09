@@ -6,11 +6,52 @@ import styles from './AdminPage.module.css'
 const API_BASE = '/api/v1/admin'
 
 export default function AdminPage() {
+	const [adminEmail, setAdminEmail] = useState('')
+	const [adminPassword, setAdminPassword] = useState('')
+	const [creatingAdmin, setCreatingAdmin] = useState(false)
 	const [stats, setStats] = useState(null)
 	const [users, setUsers] = useState([])
 	const [tasks, setTasks] = useState([])
 
 	const [loading, setLoading] = useState(true)
+
+	async function handleCreateAdmin(e) {
+		e.preventDefault()
+
+		try {
+			setCreatingAdmin(true)
+
+			const res = await fetch('/admin/create', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				credentials: 'include',
+				body: JSON.stringify({
+					email: adminEmail,
+					password: adminPassword,
+				}),
+			})
+
+			const data = await res.json()
+
+			if (!res.ok) {
+				return alert(data.message || 'Failed to create admin.')
+			}
+
+			alert(data.message || 'Admin created successfully.')
+
+			setAdminEmail('')
+			setAdminPassword('')
+
+			fetchData()
+		} catch (err) {
+			console.log(err)
+			alert('Something went wrong.')
+		} finally {
+			setCreatingAdmin(false)
+		}
+	}
 
 	async function fetchData() {
 		try {
@@ -95,7 +136,31 @@ export default function AdminPage() {
 						Logout
 					</button>
 				</div>
+				<div className={styles.section}>
+					<h2>Create Admin</h2>
 
+					<form className={styles.adminForm} onSubmit={handleCreateAdmin}>
+						<input
+							type="email"
+							placeholder="Admin Email"
+							value={adminEmail}
+							onChange={(e) => setAdminEmail(e.target.value)}
+							required
+						/>
+
+						<input
+							type="password"
+							placeholder="Password"
+							value={adminPassword}
+							onChange={(e) => setAdminPassword(e.target.value)}
+							required
+						/>
+
+						<button type="submit" disabled={creatingAdmin}>
+							{creatingAdmin ? 'Creating...' : 'Create Admin'}
+						</button>
+					</form>
+				</div>
 				<div className={styles.statsGrid}>
 					<div className={styles.statCard}>
 						<h3>Total Users</h3>
