@@ -7,6 +7,7 @@ const APIv1Router = express.Router()
 
 APIv1Router.get('/user', getUser)
 
+APIv1Router.get('/tasks', getTasks)
 APIv1Router.post('/tasks', createTask)
 APIv1Router.put('/tasks/:id', updateTask)
 APIv1Router.delete('/tasks/:id', deleteTask)
