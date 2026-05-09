@@ -34,7 +34,7 @@ async function createTask(req, res) {
 
 async function updateTask(req, res) {
 	try {
-		const { title, description } = req.body
+		const { title, description, completed } = req.body
 		const { id: _id } = req.params
 		if (!title?.trim()) return res.status(400).json({ message: 'title is required.' })
 		const { id } = req.user
@@ -47,6 +47,7 @@ async function updateTask(req, res) {
 			{
 				title: title.trim(),
 				description,
+				completed: !!completed,
 			},
 			{
 				new: true,
