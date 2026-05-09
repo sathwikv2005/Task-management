@@ -25,7 +25,7 @@ async function createTask(req, res) {
 			user_id: id,
 		})
 
-		return res.status(200).json({ task })
+		return res.status(201).json({ task })
 	} catch (err) {
 		console.error('[api/v1/createTasks]', err)
 		return res.status(500).json({ message: 'Internal server error.' })
@@ -59,7 +59,7 @@ async function updateTask(req, res) {
 			})
 		}
 
-		return res.status(201).json({ task })
+		return res.status(200).json({ task })
 	} catch (err) {
 		console.error('[api/v1/updateTasks]', err)
 		return res.status(500).json({ message: 'Internal server error.' })
